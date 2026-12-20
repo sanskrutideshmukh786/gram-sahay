@@ -10,7 +10,7 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Gram Sahay API is running' });
 });
-
+app.use('/api/auth', require('./routes/authRoutes'));
 app.use(notFound);
 app.use(errorHandler);
 
