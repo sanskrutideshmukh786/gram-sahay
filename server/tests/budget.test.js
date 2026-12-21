@@ -93,4 +93,16 @@ describe('Budget and expense API', () => {
     const res = await addExpense(citizen.token, entry._id, 1000);
     expect(res.status).toBe(403);
   });
+    test.failing('two simultaneous expenses cannot overspend a scheme', async () => {
+    const official = await createOfficial();
+    const { body: entry } = await addScheme(official.token); // scheme of 500000
+
+    const results = await Promise.all([
+      addExpense(official.token, entry._id, 300000),
+      addExpense(official.token, entry._id, 300000),
+    ]);
+
+    const created = results.filter((r) => r.status === 201).length;
+    expect(created).toBe(1); // only one of the two should be accepted
+  });
 });
