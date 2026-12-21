@@ -8,6 +8,7 @@ import FileComplaint from './pages/FileComplaint';
 import MyComplaints from './pages/MyComplaints';
 import ComplaintDetail from './pages/ComplaintDetail';
 import OfficialDashboard from './pages/OfficialDashboard';
+import BudgetTransparency from './pages/BudgetTransparency';
 
 export default function App() {
   return (
@@ -40,6 +41,7 @@ export default function App() {
           }
         />
         <Route path="/complaints/:id" element={<ComplaintDetail />} />
+        <Route path="/budget" element={<BudgetTransparency />} />
         <Route
           path="/dashboard"
           element={

@@ -111,3 +111,15 @@ th { background: #eaf1ed; }
   .topbar { flex-wrap: wrap; gap: 8px; }
   table { display: block; overflow-x: auto; }
 }
+.panel.wide { max-width: none; margin-bottom: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.grid-2 .panel { max-width: none; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 120px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.bar { background: #e6ece8; border-radius: 6px; height: 14px; overflow: hidden; }
+.bar-fill { background: #1f6f4a; height: 100%; }
+.bar-value { text-align: right; }
+.scheme { padding: 10px 0; border-bottom: 1px solid #e6ece8; }
+.scheme:last-child { border-bottom: 0; }
+.progress { background: #e6ece8; border-radius: 6px; height: 8px; margin: 8px 0; overflow: hidden; }
+.progress-fill { background: #2f9e6a; height: 100%; }
+.inline-select { max-width: 200px; }
